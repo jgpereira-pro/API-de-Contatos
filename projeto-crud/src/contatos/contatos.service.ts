@@ -9,7 +9,6 @@ export class ContatosService {
   private contatoIdCounter = 1;
 
   create(userId: number, createContatoDto: CreateContatoDto) {
-    // Validate that at least one contact method is provided
     if (!createContatoDto.phoneNumber && !createContatoDto.email) {
       throw new BadRequestException('At least one contact method (phone or email) is required');
     }
@@ -29,7 +28,6 @@ export class ContatosService {
   }
 
   findAll(userId: number) {
-    // Users can only see their own contacts
     return this.contatos.filter(c => c.userId === userId);
   }
 
@@ -44,7 +42,6 @@ export class ContatosService {
   update(id: number, userId: number, updateContatoDto: UpdateContatoDto) {
     const contato = this.findOne(id, userId);
 
-    // Validate that at least one contact method is provided after update
     const phoneNumber = updateContatoDto.phoneNumber !== undefined ? updateContatoDto.phoneNumber : contato.phoneNumber;
     const email = updateContatoDto.email !== undefined ? updateContatoDto.email : contato.email;
 
